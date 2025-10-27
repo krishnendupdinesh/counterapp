@@ -1,0 +1,25 @@
+-----------------------------------
+    REDUX  - state management tool
+-----------------------------------
+1. A JS library for predictable and maintainable global state management
+2. Redux consists of 2 types :
+    -React-Redux : Official React bindings for Redux
+    -Redux Toolkit : The official, opinionated, batteries-included toolset for efficient Redux development
+3. Important APIs used in Redux :
+    -configureStore() : used to create store for redux
+        -steps to create redux store in react app
+            -create a folder to write redux logic in src folder
+            -inside redux folder create a js file for creating redux store
+        - To provide store to our react app use "Provider" component of react-redux-library.
+            -Provider component has "store" attributes using it we can provide our store to react app.
+            -Inorder to do that make provider component as the root component of our react app. Give these steps in main.jsx file.
+    -createReducer() : used to create reducers where we can store updated state inside store.
+    -createAction() : used to create action where we can define logic to update state, output of action automatically return to its reducer.
+    -createSlice() : used to combine action and reducer in a single file. return action and reducer. It accepts initial state, slice name, object of reducer
+        -steps slice for react app
+            - create a js file for defining slice
+4. Hooks used in component for managing state using redux
+    - useSelector(state=>state.reducer-name) : used to select state from store in a component
+    - useDispatch() : used to execute an action from a component. Hook will return a function that is capable of dispatching an action as its argument then we call the function
+        - action without argument : dispatch-function(actionName())
+        - action with argument : dispatch-function(actionName(arg1,arg2,...)) - to access argument of action in slice reduce function uses second argument which is an object with 2 keys : type and payload. Payload will give the argument from action dispatched by a component.
